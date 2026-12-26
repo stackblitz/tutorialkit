@@ -123,7 +123,7 @@ Try changing the content of the `content.md` file and see the changes reflected 
 
 To add a new lesson, create a new folder inside the chapter folder. Name it with a number that is not yet used in the chapter. For example, if the last lesson in the chapter is `1-welcome`, you can name the new lesson folder `2-why-vite`.
 
-The numbers you prefix the lesson folders with are used to order the lessons in the tutorial.
+By default, TutorialKit uses the numeric prefixes of the lesson folders to order the lessons.
 
 You might notice that the name of the lesson folder is also used in the URL segment of the lesson in the tutorial app. For example, the URL of the lesson `1-welcome` will look something like `localhost:4321/1-basics/1-introduction/1-welcome`. You can change that by modifying the `slug` property in the lesson's frontmatter block:
 
@@ -135,6 +135,34 @@ slug: hello-world
 ```
 
 This will change the URL of the lesson to `localhost:4321/1-basics/1-introduction/hello-world`.
+
+## Order content without renaming folders
+
+Suppose you want to add a lesson between `1-welcome` and `2-why-vite`. Create a
+`setup` folder alongside them with its own `content.md`. In the chapter's
+`1-basics/1-introduction/meta.md`, list the lesson folders in the order you
+want them to appear:
+
+```yaml
+---
+type: chapter
+title: Introduction
+lessons:
+  - 1-welcome
+  - setup
+  - 2-why-vite
+---
+```
+
+Use folder names, even if a lesson has a custom `slug`. Include every lesson
+you want to show. TutorialKit warns about omitted lessons and hides them.
+
+The same rule applies at each level. To put the Vite CLI part first, set
+`parts: [2-vite-cli, 1-basics]` in `src/content/tutorial/meta.md`. To reorder
+chapters in the Basics part, set
+`chapters: [2-your-first-vite-project, 1-introduction]` in `1-basics/meta.md`.
+If lessons sit directly inside a part or the tutorial, set `lessons` in that
+folder's `meta.md`.
 
 ## A lesson code
 
